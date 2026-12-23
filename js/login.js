@@ -55,6 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 password: document.getElementById('password').value
             });
 
+            if (!response.data.roles?.length)
+                throw new Error('Tu cuenta aún no tiene un rol. Pídeselo a un administrador.');
+
             saveAuth(response.data.token, {
                 firstName: response.data.fullName?.split(' ')[0] || '',
                 lastName:  response.data.fullName?.split(' ').slice(1).join(' ') || '',

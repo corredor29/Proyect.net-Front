@@ -41,6 +41,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 password
             });
 
+            // La cuenta nace sin rol: hasta que un administrador lo asigne no hay nada que ver.
+            if (!response.data.roles?.length) {
+                successBox.textContent   = 'Cuenta creada. Un administrador debe asignarte un rol antes de entrar.';
+                successBox.style.display = 'block';
+                form.reset();
+                return;
+            }
+
             saveAuth(response.data.token, {
                 firstName,
                 lastName,
